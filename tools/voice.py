@@ -19,7 +19,15 @@ from pron import check_script, to_tts   # 多音字检查与标音替换
 from limits import MAX_SECONDS, TARGET_SECONDS   # 时长规定
 
 import certifi
-certifi.where = lambda: "/root/.ccr/ca-bundle.crt"   # edge-tts 固定用 certifi；改用代理 CA
+proxy_ca = os.environ.get("EDGE_TTS_CA_BUNDLE")
+if proxy_ca:
+    if not Path(proxy_ca).is_file():
+        sys.exit(f"EDGE_TTS_CA_BUNDLE 指向的证书文件不存在：{proxy_ca}")
+    certifi.where = lambda: proxy_ca
+else:
+    default_proxy_ca = Path("/root/.ccr/ca-bundle.crt")
+    if default_proxy_ca.is_file():
+        certifi.where = lambda: str(default_proxy_ca)
 import edge_tts
 import numpy as np
 

@@ -82,6 +82,6 @@ pip install --break-system-packages edge-tts playwright scipy pillow
 - 不要在任何平台发布或上传内容，小红书由 Sun 自己发布。也不要往这个仓库推送。
 
 ## 已知要点
-- edge-tts 固定使用 certifi 证书，`tools/voice.py` 已改成代理的 CA，并显式传入代理。不要绕开这一点。
+- edge-tts 使用 certifi 证书；可通过 `EDGE_TTS_CA_BUNDLE` 指定代理 CA，未指定时自动使用 `/root/.ccr/ca-bundle.crt`（仅当该文件存在）。显式传入 `HTTPS_PROXY`。不要绕开已配置的代理 CA。
 - 事件名写错时，`api.E` 会直接报错，页面显示“页面没有就绪”加错误信息。按错误信息修 `lesson.js`。
 - 渲染用 SwiftShader 软件渲染，单进程每帧约 0.5 秒。2 核机器上默认单进程最快，多进程会互相抢 CPU；核数多时可用环境变量 `WORKERS` 加进程。
