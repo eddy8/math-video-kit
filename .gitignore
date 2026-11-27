@@ -1,4 +1,5 @@
 node_modules/
+.venv/
 textbooks/
 lessons/*/voice/
 lessons/*/*.wav
